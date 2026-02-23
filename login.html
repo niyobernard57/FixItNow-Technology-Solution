@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" class="transition duration-500">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | FixItNow</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config = {
+  darkMode: 'class'
+}
+</script>
+
+<script>
+function toggleDarkMode() {
+  document.documentElement.classList.toggle('dark');
+  localStorage.setItem('theme',
+    document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+  );
+}
+
+window.onload = function () {
+  if (localStorage.getItem('theme') === 'dark') {
+    document.documentElement.classList.add('dark');
+  }
+}
+</script>
+<link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 min-h-screen flex flex-col transition duration-500">
+
+<!-- Header -->
+<header class="bg-white dark:bg-gray-800 shadow p-4 flex justify-between items-center">
+  <h1 class="text-2xl font-bold text-blue-600">FixItNow</h1>
+
+  <button onclick="toggleDarkMode()" class="bg-gray-200 dark:bg-gray-700 dark:text-white px-3 py-1 rounded transition"> <i class="fa-solid fa-moon"></i>
+  </button>
+</header>
+
+<!-- Main Content -->
+<main class="flex flex-1 items-center justify-center px-4 py-10">
+
+  <div class="bg-white dark:bg-gray-800 w-full max-w-md p-6 md:p-8 rounded-xl shadow-lg transition">
+
+    <h2 class="text-2xl md:text-3xl font-bold mb-6 text-center dark:text-white">
+      Login to Your Account
+    </h2>
+
+    <form class="space-y-4">
+
+      <div>
+        <label class="block mb-1 text-sm dark:text-gray-300">Email</label>
+        <input type="email"
+               class="w-full p-3 border rounded-lg focus:outline-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+               placeholder="Enter your email">
+      </div>
+
+      <div>
+        <label class="block mb-1 text-sm dark:text-gray-300">Password</label>
+        <input type="password"
+               class="w-full p-3 border rounded-lg focus:outline-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+               placeholder="Enter your password">
+      </div>
+
+      <div>
+        <label class="block mb-1 text-sm dark:text-gray-300">Login As</label>
+        <select class="w-full p-3 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+          <option>Citizen</option>
+          <option>Leader</option>
+          <option>Worker</option>
+        </select>
+      </div>
+
+      <button class="w-full bg-blue-600 hover:bg-blue-700 transition text-white py-3 rounded-lg font-semibold">
+        Login
+      </button>
+
+    </form>
+
+    <p class="text-center text-sm mt-6 dark:text-gray-400">
+      Don't have an account?
+      <a href="register.html" class="text-blue-600 hover:underline">
+        Register
+      </a>
+    </p>
+
+  </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="text-center text-sm py-4 text-gray-500 dark:text-gray-400">
+  © 2026 FixItNow. Community Micro-Issue Reporting Platform.
+</footer>
+
+</body>
+</html>
